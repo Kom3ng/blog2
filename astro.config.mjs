@@ -2,7 +2,7 @@
 
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 
@@ -19,5 +19,14 @@ export default defineConfig({
         },
         remarkPlugins: [remarkMath],
         rehypePlugins: [rehypeKatex],
-    }
+    },
+    fonts: [
+        {
+            provider: fontProviders.fontsource(),
+            name: "Iosevka",
+            cssVariable: "--font-iosevka",
+            weights: [400, 700],
+            styles: ["normal", "italic"],
+        },
+    ],
 });
