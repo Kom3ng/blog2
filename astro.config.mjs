@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import adwaitaLight from "./src/themes/adwaita-light.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -15,7 +16,7 @@ export default defineConfig({
     }), sitemap()],
     markdown: {
         shikiConfig: {
-            theme: 'snazzy-light',
+            theme: adwaitaLight,
         },
         remarkPlugins: [remarkMath],
         rehypePlugins: [rehypeKatex],
