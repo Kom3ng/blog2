@@ -18,18 +18,30 @@ const posts = (await getCollection('blog'))
 	</head>
 	<body>
 		<main>
-            <h1>Index</h1>
-            <ul>
-                {
-                    posts.map((post) => (
-                           <li>
-                               <a style="display: inline-block" href={`/blog/${post.id}/`}>
-                                   <h4 class="title">{post.data.title}</h4>
-                               </a>
-                           </li>
-                    ))
-                }
-            </ul>
+            <h2>guest@navi:~$ ls -l</h2>
+            <table>
+                <tbody align="right">
+                    {
+                    posts.map((post) => {
+                    const mon=post.data.date.getMonth()+1
+                    const day=String(post.data.date.getDate()).padStart(2,' ');
+                    const year=post.data.date.getFullYear()
+                    return (
+                        <tr>
+                            <th scope="col">-rwxr-xr-x.</th>
+                            <td>1</td>
+                            <td>ast</td>
+                            <td>ast</td>
+                            <td>{post.body.length}</td>
+                            <td>{`${mon}月`}</td>
+                            <td>{`${day}日`}</td>
+                            <td><a href=`/blog/${post.id}`>{post.data.title}</a></td>
+                        </tr>
+                    )
+                    })
+                    }
+                </tbody>
+            </table>
 		</main>
 	</body>
 </html>
